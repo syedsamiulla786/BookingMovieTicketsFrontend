@@ -91,13 +91,13 @@ export const bookingAPI = {
   getTickets: (id) => api.get(`/bookings/${id}/tickets`),
 };
 
-// Payment API
-export const paymentAPI = {
-  initiate: (data) => api.post('/payments/initiate', data),
-  verify: (data) => api.post('/payments/verify', data),
-  getDetails: (id) => api.get(`/payments/${id}`),
-  refund: (id, data) => api.post(`/payments/${id}/refund`, data),
-};
+// // Payment API
+// export const paymentAPI = {
+//   initiate: (data) => api.post('/payments/initiate', data),
+//   verify: (data) => api.post('/payments/verify', data),
+//   getDetails: (id) => api.get(`/payments/${id}`),
+//   refund: (id, data) => api.post(`/payments/${id}/refund`, data),
+// };
 
 // User API
 export const userAPI = {
