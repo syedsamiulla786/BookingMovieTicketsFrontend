@@ -6,7 +6,7 @@ import BookingSummary from '../components/booking/BookingSummary';
 import PaymentGateway from '../components/payments/PaymentGateway';
 import { showAPI, bookingAPI } from '../services/api';
 import toast from 'react-hot-toast';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../components/context/AuthContext';
 
 const BookingPage = () => {
   const { showId } = useParams();

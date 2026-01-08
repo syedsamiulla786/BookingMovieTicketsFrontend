@@ -11,7 +11,7 @@ import {
   FaCheckCircle
 } from 'react-icons/fa';
 import { bookingAPI } from '../services/api';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../components/context/AuthContext';
 import toast from 'react-hot-toast';
 import { format } from 'date-fns';
 

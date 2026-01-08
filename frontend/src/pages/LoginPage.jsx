@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { FaEnvelope, FaLock } from 'react-icons/fa'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from "../components/context/AuthContext";
 import toast from 'react-hot-toast'
 
 const LoginPage = () => {
@@ -109,9 +109,9 @@ const LoginPage = () => {
             </div>
 
             <div className="text-sm">
-              <a href="#" className="font-medium text-red-500 hover:text-red-400">
+              <Link to="/forgot-password" className="font-medium text-red-500 hover:text-red-400">
                 Forgot your password?
-              </a>
+              </Link>
             </div>
           </div>
 

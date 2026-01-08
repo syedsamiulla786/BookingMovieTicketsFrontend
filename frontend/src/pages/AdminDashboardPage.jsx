@@ -12,7 +12,7 @@ import {
   FaCalendarAlt
 } from 'react-icons/fa';
 import { adminAPI, movieAPI, theaterAPI } from '../services/api';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../components/context/AuthContext';
 import toast from 'react-hot-toast';
 
 const AdminDashboardPage = () => {

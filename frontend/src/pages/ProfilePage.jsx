@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../components/context/AuthContext'
 import { userAPI, bookingAPI } from '../services/api'
 import { FaUser, FaEnvelope, FaPhone, FaTicketAlt, FaCalendarAlt } from 'react-icons/fa'
 import toast from 'react-hot-toast'

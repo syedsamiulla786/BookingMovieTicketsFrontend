@@ -1,14 +1,21 @@
-import React, { createContext, useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import React, { createContext, useState, useEffect, useContext } from 'react'
 import axios from 'axios'
 import toast from 'react-hot-toast'
 
 const AuthContext = createContext({})
 
+// Add this hook - it was missing
+export const useAuth = () => {
+  const context = useContext(AuthContext)
+  if (!context) {
+    throw new Error('useAuth must be used within an AuthProvider')
+  }
+  return context
+}
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
-  const navigate = useNavigate()
 
   const API_URL = 'http://localhost:8080/api'
 
@@ -44,9 +51,8 @@ export const AuthProvider = ({ children }) => {
       
       setUser(userData)
       toast.success('Login successful!')
-      navigate('/')
       
-      return { success: true }
+      return { success: true, user: userData }
     } catch (error) {
       console.error('Login error:', error)
       const message = error.response?.data?.message || 'Login failed'
@@ -57,10 +63,9 @@ export const AuthProvider = ({ children }) => {
 
   const signup = async (userData) => {
     try {
-      const response = await axios.post(`${API_URL}/auth/signup`, userData)
+      const response = await axios.post(`${API_URL}/auth/register`, userData)
       
       toast.success('Registration successful! Please login.')
-      navigate('/login')
       
       return { success: true }
     } catch (error) {
@@ -89,7 +94,6 @@ export const AuthProvider = ({ children }) => {
       setUser(null)
       
       toast.success('Logged out successfully!')
-      navigate('/login')
     }
   }
 
