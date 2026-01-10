@@ -38,28 +38,25 @@ export const AuthProvider = ({ children }) => {
       const response = await axios.post(`${API_URL}/auth/login`, {
         email,
         password
-      })
-      
-      const { token, ...userData } = response.data
-      
-      // Store token and user data
-      localStorage.setItem('token', token)
-      localStorage.setItem('user', JSON.stringify(userData))
-      
-      // Set axios default header
-      axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
-      
-      setUser(userData)
-      toast.success('Login successful!')
-      
-      return { success: true, user: userData }
+      });
+      // ...
     } catch (error) {
-      console.error('Login error:', error)
-      const message = error.response?.data?.message || 'Login failed'
-      toast.error(message)
-      return { success: false, message }
+      console.error('Login error details:', {
+        status: error.response?.status,
+        data: error.response?.data,
+        headers: error.response?.headers,
+        url: `${API_URL}/auth/login`
+      });
+      
+      const message = error.response?.data?.message 
+        || error.response?.data 
+        || error.message 
+        || 'Login failed';
+      
+      toast.error(`Login failed: ${message}`);
+      return { success: false, message };
     }
-  }
+  };
 
   const signup = async (userData) => {
     try {
