@@ -33,30 +33,81 @@ export const AuthProvider = ({ children }) => {
     setLoading(false)
   }, [])
 
+  // const login = async (email, password) => {
+  //   try {
+  //     const response = await axios.post(`${API_URL}/auth/login`, {
+  //       email,
+  //       password
+  //     });
+  //     // ...
+  //   } catch (error) {
+  //     if (!error.response) {
+  //       // Network / server down error
+  //       toast.error('Backend server is not reachable. Please try again.');
+  //       console.error('Server unreachable:', error.message);
+  //       return {
+  //         success: false,
+  //         message: 'Server not reachable'
+  //       };
+  //     }
+      
+  //     console.error('Login error details:', {
+  //       status: error.response?.status,
+  //       data: error.response?.data,
+  //       headers: error.response?.headers,
+  //       url: `${API_URL}/auth/login`
+  //     });
+      
+  //     const message = error.response?.data?.message 
+  //       || error.response?.data 
+  //       || error.message 
+  //       || 'Login failed';
+      
+  //     toast.error(`Login failed: ${message}`);
+  //     return { success: false, message };
+  //   }
+  // };
+
   const login = async (email, password) => {
     try {
       const response = await axios.post(`${API_URL}/auth/login`, {
         email,
         password
       });
-      // ...
+  
+      const data = response.data;
+  
+      // Save auth data
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('user', JSON.stringify(data));
+  
+      // Set axios default header
+      axios.defaults.headers.common['Authorization'] =
+        `Bearer ${data.token}`;
+  
+      // Update state
+      setUser(data);
+  
+      toast.success('Login successful');
+  
+      return data; // ✅ THIS IS THE KEY LINE
     } catch (error) {
-      console.error('Login error details:', {
-        status: error.response?.status,
-        data: error.response?.data,
-        headers: error.response?.headers,
-        url: `${API_URL}/auth/login`
-      });
-      
-      const message = error.response?.data?.message 
-        || error.response?.data 
-        || error.message 
-        || 'Login failed';
-      
-      toast.error(`Login failed: ${message}`);
-      return { success: false, message };
+      if (!error.response) {
+        toast.error('Backend server is not reachable. Please try again.');
+        return null;
+      }
+  
+      const message =
+        error.response?.data?.message ||
+        error.response?.data ||
+        error.message ||
+        'Login failed';
+  
+      toast.error(message);
+      return null;
     }
   };
+  
 
   const signup = async (userData) => {
     try {

@@ -1,6 +1,15 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { FaStar, FaPlay, FaCalendarAlt } from 'react-icons/fa'
+// import { FaStar, FaPlay, FaCalendarAlt } from 'react-icons/fa'
+import {
+  FaStar,
+  FaPlay,
+  FaCalendarAlt,
+  FaTicketAlt,
+  FaMoneyBillAlt,
+  FaHeadset
+} from 'react-icons/fa'
+
 import { movieAPI } from '../services/api'
 import toast from 'react-hot-toast'
 
@@ -15,25 +24,27 @@ const HomePage = () => {
 
   const fetchMovies = async () => {
     try {
-      const response = await movieAPI.getAll()
-      setMovies(response.data)
-      
-      // Set first movie as featured
-      if (response.data.length > 0) {
-        setFeaturedMovie(response.data[0])
-      }
+      const data = await movieAPI.getAll()
+
+setMovies(data)
+
+if (Array.isArray(data) && data.length > 0) {
+  setFeaturedMovie(data[0])
+}
+
     } catch (error) {
       console.error('Error fetching movies:', error)
       toast.error('Failed to load movies')
     } finally {
-      setLoading(false)
+      // setLoading(false)
     }
   }
 
   if (loading) {
     return (
       <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-500"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-500">
+        </div>
       </div>
     )
   }

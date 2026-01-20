@@ -12,15 +12,32 @@ const LoginPage = () => {
   
   const { register, handleSubmit, formState: { errors } } = useForm()
 
+  // const onSubmit = async (data) => {
+  //   setLoading(true)
+  //   const result = await login(data.email, data.password)
+  //   setLoading(false)
+    
+  //   if (result.success) {
+  //     navigate('/')
+  //   }
+  // }
+
   const onSubmit = async (data) => {
     setLoading(true)
-    const result = await login(data.email, data.password)
-    setLoading(false)
-    
-    if (result.success) {
-      navigate('/')
+    try {
+      const result = await login(data.email, data.password)
+     console.log("Data  "+ result)
+      // SUCCESS if token exists
+      if (result?.token) {
+        navigate('/')
+      }
+    } catch (err) {
+      toast.error(err?.message || 'Login failed')
+    } finally {
+      setLoading(false)
     }
   }
+  
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-900 py-12 px-4 sm:px-6 lg:px-8">
