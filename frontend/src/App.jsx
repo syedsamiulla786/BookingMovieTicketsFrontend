@@ -18,11 +18,17 @@ import BookingPage from './pages/BookingPage';
 import ProfilePage from './pages/ProfilePage';
 import MyTicketsPage from './pages/MyTicketsPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
+import ReportsPage from './pages/ReportsPage';
+import BookingManagementPage from './pages/BookingManagementPage';
+import BookingFlowPage from './pages/BookingFlowPage';
+import UserManagementPage from './pages/UserManagementPage';
 import BookingConfirmationPage from './pages/BookingConfirmationPage';
 import NotFoundPage from './pages/NotFoundPage';
+import AdminShowsPage from './pages/AdminShowsPage';
 
 // Protected Route
 import ProtectedRoute from './components/auth/ProtectedRoute';
+import MoviesPage from './pages/MoviesPage';
 
 function App() {
   return (
@@ -39,43 +45,87 @@ function App() {
                   <Route path="/signup" element={<SignupPage />} />
                   <Route path="/forgot-password" element={<ForgotPasswordPage />} />
                   <Route path="/movie/:id" element={<MovieDetailsPage />} />
-                  
+
                   {/* Protected Routes */}
                   <Route path="/booking/:showId" element={
                     <ProtectedRoute>
                       <BookingPage />
                     </ProtectedRoute>
                   } />
-                  
+
                   <Route path="/booking-confirmation/:bookingId" element={
                     <ProtectedRoute>
                       <BookingConfirmationPage />
                     </ProtectedRoute>
                   } />
-                  
+
                   <Route path="/profile" element={
                     <ProtectedRoute>
                       <ProfilePage />
                     </ProtectedRoute>
                   } />
-                  
+
                   <Route path="/my-tickets" element={
                     <ProtectedRoute>
                       <MyTicketsPage />
                     </ProtectedRoute>
                   } />
-                  
-                  <Route path="/admin/*" element={
+
+                  <Route path="/movies" element={<MoviesPage />} />
+
+                  {/* <Route path="/admin/*" element={
+                    <ProtectedRoute adminOnly={true}>
+                      <AdminDashboardPage />
+                    </ProtectedRoute>
+                  } /> */}
+
+// Add these routes
+                  <Route path="/admin/dashboard" element={
                     <ProtectedRoute adminOnly={true}>
                       <AdminDashboardPage />
                     </ProtectedRoute>
                   } />
-                  
+                  <Route path="/admin/users" element={
+                    <ProtectedRoute adminOnly={true}>
+                      <UserManagementPage />
+                    </ProtectedRoute>
+                  } />
+                  <Route path="/admin/bookings" element={
+                    <ProtectedRoute adminOnly={true}>
+                      <BookingManagementPage />
+                    </ProtectedRoute>
+                  } />
+                  <Route path="/admin/reports" element={
+                    <ProtectedRoute adminOnly={true}>
+                      <ReportsPage />
+                    </ProtectedRoute>
+                  } />
+
+// Add these routes to your existing App.jsx
+                  <Route path="/admin/shows" element={
+                    <ProtectedRoute adminOnly={true}>
+                      <AdminShowsPage />
+                    </ProtectedRoute>
+                  } />
+
+                  <Route path="/booking/:movieId" element={
+                    <ProtectedRoute>
+                      <BookingFlowPage />
+                    </ProtectedRoute>
+                  } />
+
+                  <Route path="/tickets/:bookingId" element={
+                    <ProtectedRoute>
+                      <MyTicketsPage />
+                    </ProtectedRoute>
+                  } />
+
+
                   <Route path="*" element={<NotFoundPage />} />
                 </Routes>
               </main>
               <Footer />
-              <Toaster 
+              <Toaster
                 position="top-right"
                 toastOptions={{
                   style: {

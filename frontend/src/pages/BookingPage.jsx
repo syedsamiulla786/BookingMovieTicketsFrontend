@@ -22,9 +22,11 @@ const BookingPage = () => {
   }, [showId]);
 
   const fetchShowDetails = async () => {
+
     try {
       setLoading(true);
       const response = await showAPI.getById(showId);
+      console.log("Shows fething in BookingPage response  : "+JSON.stringify(response))
       setShow(response);
     } catch (error) {
       console.error('Error fetching show details:', error);

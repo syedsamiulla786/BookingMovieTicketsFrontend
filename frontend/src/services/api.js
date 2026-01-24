@@ -71,15 +71,36 @@ export const theaterAPI = {
 };
 
 // Show API
+// In your api.js file, use this:
+// export const showAPI = {
+//   getByMovie: (movieId, city) => api.get(`/shows/movie/${movieId}?city=${city}`),
+//   getAvailableDates: (movieId) => api.get(`/shows/movie/${movieId}/dates`),
+//   getByTheater: (theaterId, date) => api.get(`/shows/theater/${theaterId}?date=${date}`),
+//   getById: (id) => api.get(`/shows/${id}`),
+//   getSeatLayout: (showId) => api.get(`/shows/${showId}/seats`),
+//   create: (data) => api.post('/shows', data),
+//   bookSeats: (showId, data) => api.post(`/shows/${showId}/book-seats`, data),
+//   // ADD THIS for ShowManagement:
+//   getAll: () => api.get('/shows'),
+//   update: (id, data) => api.put(`/shows/${id}`, data),
+//   delete: (id) => api.delete(`/shows/${id}`)
+// };
+
 export const showAPI = {
+  getAll: () => api.get('/shows'),
+  getById: (id) => api.get(`/shows/${id}`),
   getByMovie: (movieId, city) => api.get(`/shows/movie/${movieId}?city=${city}`),
   getAvailableDates: (movieId) => api.get(`/shows/movie/${movieId}/dates`),
   getByTheater: (theaterId, date) => api.get(`/shows/theater/${theaterId}?date=${date}`),
-  getById: (id) => api.get(`/shows/${id}`),
   getSeatLayout: (showId) => api.get(`/shows/${showId}/seats`),
   create: (data) => api.post('/shows', data),
+  update: (id, data) => api.put(`/shows/${id}`, data),
+  delete: (id) => api.delete(`/shows/${id}`),
+  toggleActive: (id) => api.patch(`/shows/${id}/toggle-active`),
   bookSeats: (showId, data) => api.post(`/shows/${showId}/book-seats`, data),
+  releaseSeats: (showId, data) => api.post(`/shows/${showId}/release-seats`, data),
 };
+
 
 // Booking API
 export const bookingAPI = {
@@ -109,18 +130,94 @@ export const userAPI = {
   removeFromWishlist: (movieId) => api.delete(`/users/wishlist/${movieId}`),
 };
 
+// // Admin API
+
+// export const showAPI = {
+//     getAll: () => api.get('/shows'),
+//     create: (data) => api.post('/shows', data),
+//     delete: (id) => api.delete(`/shows/${id}`),
+//     getSeatLayout: (showId) => api.get(`/shows/${showId}/seats`)
+// };
+
+// Add these to your api.js file
+
 // Admin API
 export const adminAPI = {
   getDashboardStats: () => api.get('/admin/dashboard/stats'),
   getUsers: () => api.get('/admin/users'),
-  updateUserRole: (id, role) => api.put(`/admin/users/${id}/role`, { role }),
-  getBookingReports: (params) => api.get('/admin/reports/bookings', { params }),
-  getRevenueReports: (params) => api.get('/admin/reports/revenue', { params }),
+  getUserById: (id) => api.get(`/admin/users/${id}`),
+  updateUser: (id, data) => api.put(`/admin/users/${id}`, data),
+  updateUserRole: (id, data) => api.put(`/admin/users/${id}/role`, data),
+  deleteUser: (id) => api.delete(`/admin/users/${id}`),
+  
+  getMovies: () => api.get('/admin/movies'),
+  createMovie: (data) => api.post('/admin/movies', data),
+  updateMovie: (id, data) => api.put(`/admin/movies/${id}`, data),
+  deleteMovie: (id) => api.delete(`/admin/movies/${id}`),
+  
+  getTheaters: () => api.get('/admin/theaters'),
+  createTheater: (data) => api.post('/admin/theaters', data),
+  updateTheater: (id, data) => api.put(`/admin/theaters/${id}`, data),
+  deleteTheater: (id) => api.delete(`/admin/theaters/${id}`),
+  
+  getShows: () => api.get('/admin/shows'),
+  createShow: (data) => api.post('/admin/shows', data),
+  updateShow: (id, data) => api.put(`/admin/shows/${id}`, data),
+  deleteShow: (id) => api.delete(`/admin/shows/${id}`),
+  
+  getBookings: () => api.get('/admin/bookings'),
+  cancelBooking: (id, data) => api.put(`/admin/bookings/${id}/cancel`, data),
+  refundBooking: (id) => api.post(`/admin/bookings/${id}/refund`),
+  
+  getReports: (params) => api.get('/admin/reports', { params }),
+  generateReport: (data) => api.post('/admin/reports/generate', data),
+  downloadReport: (id) => api.get(`/admin/reports/${id}/download`, {
+    responseType: 'blob'
+  }),
 };
 
+
+// export const adminAPI = {
+//   getDashboardStats: () => api.get('/admin/dashboard/stats'),
+//   getUsers: () => api.get('/admin/users'),
+//   updateUserRole: (id, role) => api.put(`/admin/users/${id}/role`, { role }),
+//   getBookingReports: (params) => api.get('/admin/reports/bookings', { params }),
+//   updateUserRole: (id, role) => api.put(`/admin/users/${id}/role`, { role }),
+//   // Analytics
+//   getMovieAnalytics: () => api.get('/admin/movies/analytics'),
+//   getTheaterAnalytics: () => api.get('/admin/theaters/analytics'),
+
+//   // Bookings
+//   getAllBookings: (page, size) => 
+//     api.get(`/admin/bookings?page=${page}&size=${size}`),
+// getRevenueReport: (startDate, endDate) => 
+//     api.get(`/admin/bookings/revenue?startDate=${startDate}&endDate=${endDate}`),
+// updateBookingStatus: (id, status) => 
+//     api.put(`/admin/bookings/${id}/status`, { status }),
+// // System
+// getSystemHealth: () => api.get('/admin/system/health'),
+// clearCache: () => api.post('/admin/system/cache/clear'),
+// };
+
 // Seat API (alias for showAPI)
+
+// Add this to your api.js
 export const seatAPI = {
-  getLayout: (showId) => showAPI.getSeatLayout(showId),
+  getLayout: async (showId) => {
+    try {
+      const response = await api.get(`/shows/${showId}/seats`);
+      return response;
+    } catch (error) {
+      console.error('Error fetching seat layout:', error);
+      // Return fallback data if API fails
+      return {
+        seatLayout: [],
+        bookedSeats: [],
+        classicPrice: 200,
+        premiumPrice: 350
+      };
+    }
+  }
 };
 
 export default api;

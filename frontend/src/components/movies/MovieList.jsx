@@ -10,23 +10,38 @@ const MovieList = ({ filters = {}, limit = null }) => {
   const [hasMore, setHasMore] = useState(true);
 
   useEffect(() => {
-    fetchMovies();
+    // Reset page when filters change
+    setPage(1);
+    setMovies([]);
+    fetchMovies(1);
   }, [filters]);
 
-  const fetchMovies = async () => {
+  const fetchMovies = async (currentPage = page) => {
     try {
       setLoading(true);
-      const response = await movieAPI.filter({
+      
+      const requestData = {
         ...filters,
-        page,
-        limit: limit || 12
-      });
+        page: currentPage,
+        size: limit || 12,
+        sortBy: filters.sortBy || 'releaseDate',
+        sortOrder: filters.sortOrder || 'desc'
+      };
+      
+      console.log("Sending filter request:", requestData);
+      
+      const response = await movieAPI.filter(requestData);
+      console.log("Filtered Movies Response:", response);
       
       if (limit) {
-        setMovies(response);
+        setMovies(response.content || response);
       } else {
-        setMovies(prev => page === 1 ? response : [...prev, ...response]);
-        setHasMore(response.length > 0);
+        if (currentPage === 1) {
+          setMovies(response.content || response);
+        } else {
+          setMovies(prev => [...prev, ...(response.content || response)]);
+        }
+        setHasMore((response.content && response.content.length > 0) || response.length > 0);
       }
     } catch (error) {
       console.error('Error fetching movies:', error);
@@ -37,13 +52,15 @@ const MovieList = ({ filters = {}, limit = null }) => {
   };
 
   const loadMore = () => {
-    setPage(prev => prev + 1);
+    const nextPage = page + 1;
+    setPage(nextPage);
+    fetchMovies(nextPage);
   };
 
-  if (loading && page === 1) {
+  if (loading && movies.length === 0) {
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {[...Array(4)].map((_, i) => (
+        {[...Array(8)].map((_, i) => (
           <div key={i} className="bg-gray-800 rounded-lg animate-pulse h-80"></div>
         ))}
       </div>

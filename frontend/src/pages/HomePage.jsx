@@ -25,6 +25,7 @@ const HomePage = () => {
   const fetchMovies = async () => {
     try {
       const data = await movieAPI.getAll()
+      console.log("data movies "+data)
 
 setMovies(data)
 
@@ -36,7 +37,7 @@ if (Array.isArray(data) && data.length > 0) {
       console.error('Error fetching movies:', error)
       toast.error('Failed to load movies')
     } finally {
-      // setLoading(false)
+      setLoading(false)
     }
   }
 

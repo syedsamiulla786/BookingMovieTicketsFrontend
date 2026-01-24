@@ -111,6 +111,7 @@ export const AuthProvider = ({ children }) => {
 
   const signup = async (userData) => {
     try {
+      console.log("Registtrration : "+userData)
       const response = await axios.post(`${API_URL}/auth/register`, userData)
       
       toast.success('Registration successful! Please login.')
@@ -176,9 +177,9 @@ export const AuthProvider = ({ children }) => {
     isAdmin,
     loading
   }
-
+  // { user, login, logout, isAdmin }
   return (
-    <AuthContext.Provider value={value}>
+    <AuthContext.Provider value={value}>  
       {!loading && children}
     </AuthContext.Provider>
   )

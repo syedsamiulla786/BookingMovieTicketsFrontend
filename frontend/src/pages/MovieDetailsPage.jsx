@@ -1,18 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { 
-  FaStar, 
-  FaClock, 
-  FaCalendarAlt, 
-  FaPlay, 
+import {
+  FaStar,
+  FaClock,
+  FaCalendarAlt,
+  FaPlay,
   FaTicketAlt,
   FaHeart,
   FaShare,
   FaImdb,
   FaLanguage,
   FaUserFriends,
-  FaArrowLeft
+  FaArrowLeft,
+  FaCheckCircle  
 } from 'react-icons/fa';
+
 import { movieAPI, showAPI } from '../services/api';
 import toast from 'react-hot-toast';
 import ShowTimings from '../components/booking/ShowTimings';
@@ -46,6 +48,7 @@ const MovieDetailsPage = () => {
 
   const handleBookTickets = (show) => {
     setSelectedShow(show);
+    console.log("After Selecting Show Timing ShowId : "+show.id)
     navigate(`/booking/${show.id}`);
   };
 

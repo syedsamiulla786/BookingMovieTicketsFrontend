@@ -15,6 +15,7 @@ const ProtectedRoute = ({ children, adminOnly = false }) => {
   }
 
   if (!user) {
+    console.log("User is Null After Show Selection ProtectedRoute : "+user)
     return <Navigate to="/login" replace />
   }
 

@@ -1,12 +1,13 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { FaUser, FaTicketAlt, FaSignOutAlt, FaBars, FaTimes } from 'react-icons/fa'
+import { FaUser, FaTicketAlt, FaSignOutAlt, FaBars, FaTimes, FaCaretDown } from 'react-icons/fa'
 import { useAuth } from "../context/AuthContext";
 
 const Navbar = () => {
   const { user, logout, isAdmin } = useAuth()
   const navigate = useNavigate()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [showAdminDropdown, setShowAdminDropdown] = useState(false) // NEW STATE
 
   const handleLogout = async () => {
     await logout()
@@ -18,10 +19,6 @@ const Navbar = () => {
     { name: 'Movies', path: '/movies' },
     { name: 'Theaters', path: '/theaters' },
   ]
-
-  if (isAdmin()) {
-    menuItems.push({ name: 'Admin', path: '/admin' })
-  }
 
   return (
     <nav className="bg-gray-900 text-white shadow-lg">
@@ -44,6 +41,53 @@ const Navbar = () => {
                 {item.name}
               </Link>
             ))}
+            
+            {/* ✅ ADD ADMIN DROPDOWN HERE (Desktop) */}
+            {isAdmin() && (
+              <div 
+                className="relative"
+                onMouseEnter={() => setShowAdminDropdown(true)}
+                onMouseLeave={() => setShowAdminDropdown(false)}
+              >
+                <button className="flex items-center space-x-1 hover:text-red-400 transition-colors">
+                  <span>Admin</span>
+                  <FaCaretDown className="text-sm" />
+                </button>
+                
+                {showAdminDropdown && (
+                  <div className="absolute top-full left-0 mt-2 w-48 bg-gray-800 rounded-lg shadow-xl z-50 border border-gray-700">
+                    <Link 
+                      to="/admin/dashboard" 
+                      className="block px-4 py-3 hover:bg-gray-700 rounded-t-lg"
+                      onClick={() => setShowAdminDropdown(false)}
+                    >
+                      Dashboard
+                    </Link>
+                    <Link 
+                      to="/admin/users" 
+                      className="block px-4 py-3 hover:bg-gray-700"
+                      onClick={() => setShowAdminDropdown(false)}
+                    >
+                      Users
+                    </Link>
+                    <Link 
+                      to="/admin/bookings" 
+                      className="block px-4 py-3 hover:bg-gray-700"
+                      onClick={() => setShowAdminDropdown(false)}
+                    >
+                      Bookings
+                    </Link>
+                    <Link 
+                      to="/admin/reports" 
+                      className="block px-4 py-3 hover:bg-gray-700 rounded-b-lg"
+                      onClick={() => setShowAdminDropdown(false)}
+                    >
+                      Reports
+                    </Link>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           {/* User Actions - Desktop */}
@@ -115,6 +159,41 @@ const Navbar = () => {
                   {item.name}
                 </Link>
               ))}
+              
+              {/* ✅ ADD ADMIN LINKS HERE (Mobile) */}
+              {isAdmin() && (
+                <>
+                  <div className="text-gray-400 text-sm font-semibold px-2 py-1">Admin</div>
+                  <Link
+                    to="/admin/dashboard"
+                    className="pl-4 hover:text-red-400 transition-colors py-2"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Dashboard
+                  </Link>
+                  <Link
+                    to="/admin/users"
+                    className="pl-4 hover:text-red-400 transition-colors py-2"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Users
+                  </Link>
+                  <Link
+                    to="/admin/bookings"
+                    className="pl-4 hover:text-red-400 transition-colors py-2"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Bookings
+                  </Link>
+                  <Link
+                    to="/admin/reports"
+                    className="pl-4 hover:text-red-400 transition-colors py-2"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Reports
+                  </Link>
+                </>
+              )}
               
               {user ? (
                 <>

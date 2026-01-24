@@ -60,7 +60,7 @@ const MovieFilters = ({ onFilterChange, initialFilters = {} }) => {
           <select
             value={filters.genre}
             onChange={(e) => handleChange('genre', e.target.value)}
-            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+            className="w-full px-1 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
           >
             <option value="">All Genres</option>
             {genres.map(genre => (
@@ -78,7 +78,7 @@ const MovieFilters = ({ onFilterChange, initialFilters = {} }) => {
           <select
             value={filters.language}
             onChange={(e) => handleChange('language', e.target.value)}
-            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+            className="w-full px-1 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
           >
             <option value="">All Languages</option>
             {languages.map(lang => (
@@ -97,7 +97,7 @@ const MovieFilters = ({ onFilterChange, initialFilters = {} }) => {
             type="date"
             value={filters.date}
             onChange={(e) => handleChange('date', e.target.value)}
-            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+            className="w-full px-1 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
           />
         </div>
 
@@ -109,7 +109,7 @@ const MovieFilters = ({ onFilterChange, initialFilters = {} }) => {
           <select
             value={filters.sortBy}
             onChange={(e) => handleChange('sortBy', e.target.value)}
-            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+            className="w-full px-1 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
           >
             <option value="releaseDate">Release Date</option>
             <option value="rating">Rating</option>
