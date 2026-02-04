@@ -18,7 +18,7 @@ const ProfilePage = () => {
   useEffect(() => {
     if (user) {
       setFormData({
-        name: user.name || '',
+        name:  user.name || 'name',
         email: user.email || '',
         phone: user.phone || ''
       })
@@ -49,6 +49,9 @@ const ProfilePage = () => {
     const result = await updateProfile(formData)
     if (result.success) {
       toast.success('Profile updated successfully!')
+    }
+    else{
+      toast.error('Failed to update Profile!')
     }
   }
 
@@ -245,7 +248,7 @@ const ProfilePage = () => {
                   <h2 className="text-2xl font-bold mb-6">Account Settings</h2>
                   
                   <div className="space-y-6">
-                    <div className="border-b border-gray-700 pb-6">
+                    {/* <div className="border-b border-gray-700 pb-6">
                       <h3 className="text-lg font-semibold mb-3">Change Password</h3>
                       <form className="space-y-4">
                         <div>
@@ -273,7 +276,7 @@ const ProfilePage = () => {
                           Update Password
                         </button>
                       </form>
-                    </div>
+                    </div> */}
                     
                     <div className="border-b border-gray-700 pb-6">
                       <h3 className="text-lg font-semibold mb-3">Notification Preferences</h3>

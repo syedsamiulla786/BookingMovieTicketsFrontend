@@ -34,7 +34,7 @@ function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <BookingProvider> {/* Add BookingProvider here */}
+        <BookingProvider>
           <Router>
             <div className="min-h-screen flex flex-col bg-gray-900">
               <Navbar />
@@ -45,6 +45,7 @@ function App() {
                   <Route path="/signup" element={<SignupPage />} />
                   <Route path="/forgot-password" element={<ForgotPasswordPage />} />
                   <Route path="/movie/:id" element={<MovieDetailsPage />} />
+                  <Route path="/movies" element={<MoviesPage />} />
 
                   {/* Protected Routes */}
                   <Route path="/booking/:showId" element={
@@ -70,16 +71,6 @@ function App() {
                       <MyTicketsPage />
                     </ProtectedRoute>
                   } />
-
-                  <Route path="/movies" element={<MoviesPage />} />
-
-                  {/* <Route path="/admin/*" element={
-                    <ProtectedRoute adminOnly={true}>
-                      <AdminDashboardPage />
-                    </ProtectedRoute>
-                  } /> */}
-
-// Add these routes
                   <Route path="/admin/dashboard" element={
                     <ProtectedRoute adminOnly={true}>
                       <AdminDashboardPage />
@@ -101,7 +92,6 @@ function App() {
                     </ProtectedRoute>
                   } />
 
-// Add these routes to your existing App.jsx
                   <Route path="/admin/shows" element={
                     <ProtectedRoute adminOnly={true}>
                       <AdminShowsPage />

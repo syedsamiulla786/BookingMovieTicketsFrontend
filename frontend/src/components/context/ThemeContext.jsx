@@ -19,13 +19,13 @@ export const ThemeProvider = ({ children }) => {
     }, [theme]);
 
     const toggleTheme = () => {
-        setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+        setTheme(prev=> prev === 'dark'? 'light':'dark')
     };
 
     const value = {
         theme,
         toggleTheme,
-        isDark: theme === 'dark'
+        isDark : theme === 'dark'
     };
 
     return (

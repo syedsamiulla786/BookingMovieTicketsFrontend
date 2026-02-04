@@ -142,7 +142,7 @@ export const userAPI = {
 // Add these to your api.js file
 
 // Admin API
-export const adminAPI = {
+export const adminAPI  = {
   getDashboardStats: () => api.get('/admin/dashboard/stats'),
   getUsers: () => api.get('/admin/users'),
   getUserById: (id) => api.get(`/admin/users/${id}`),

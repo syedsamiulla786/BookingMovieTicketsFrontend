@@ -1057,8 +1057,6 @@ const handleUpdateUserRole = async (userId, newRole) => {
                         <th className="p-4 text-left">Email</th>
                         <th className="p-4 text-left">Phone</th>
                         <th className="p-4 text-left">Role</th>
-                        // CONTINUATION OF AdminDashboardPage.jsx (Users Section)
-
                         <th className="p-4 text-left">Verified</th>
                         <th className="p-4 text-left">Joined</th>
                         <th className="p-4 text-left">Actions</th>
@@ -1093,11 +1091,11 @@ const handleUpdateUserRole = async (userId, newRole) => {
                           </td>
                           <td className="p-4">
                             <span className={`px-3 py-1 rounded-full text-sm ${
-                              user.emailVerified 
+                              !user.emailVerified 
                                 ? 'bg-green-900/30 text-green-400'
                                 : 'bg-red-900/30 text-red-400'
                             }`}>
-                              {user.emailVerified ? 'Yes' : 'No'}
+                              {!user.emailVerified ? 'Yes' : 'No'}
                             </span>
                           </td>
                           <td className="p-4">

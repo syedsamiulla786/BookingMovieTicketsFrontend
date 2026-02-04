@@ -22,10 +22,10 @@ const PaymentGateway = ({ bookingId, amount, onPaymentSuccess }) => {
     try {
       setProcessing(true);
       
-      // Simulate payment processing delay
+      // payment processing delay
       await new Promise(resolve => setTimeout(resolve, 2000));
       
-      // Create dummy payment verification data
+      // payment verification data
       const verificationData = {
         razorpayPaymentId: `pay_dummy_${Date.now()}`,
         razorpayOrderId: `order_dummy_${Date.now()}`,
@@ -33,7 +33,7 @@ const PaymentGateway = ({ bookingId, amount, onPaymentSuccess }) => {
       };
       
       toast.success('Payment successful!');
-      onPaymentSuccess(verificationData);
+      onPaymentSuccess();
       
     } catch (error) {
       console.error('Payment error:', error);
@@ -98,9 +98,9 @@ const PaymentGateway = ({ bookingId, amount, onPaymentSuccess }) => {
       </div>
 
       {/* Test Payment Buttons */}
-      <div className="mb-6">
-        <h3 className="text-lg font-semibold mb-4">Test Payment Results</h3>
-        <div className="grid grid-cols-2 gap-4">
+      {/* <div className="mb-6">
+        <h3 className="text-lg font-semibold mb-4">Test Payment Results</h3> */}
+        {/* <div className="grid grid-cols-2 gap-4" >
           <button
             onClick={() => handleTestPayment('success')}
             disabled={processing}
@@ -115,8 +115,8 @@ const PaymentGateway = ({ bookingId, amount, onPaymentSuccess }) => {
           >
             Simulate Failure
           </button>
-        </div>
-      </div>
+        </div> */}
+      {/* </div> */}
 
       {/* Quick Pay Button */}
       <button

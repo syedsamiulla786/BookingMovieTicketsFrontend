@@ -17,6 +17,7 @@ const HomePage = () => {
   const [movies, setMovies] = useState([])
   const [loading, setLoading] = useState(true)
   const [featuredMovie, setFeaturedMovie] = useState(null)
+  const[size,setSize] = useState(true)
 
   useEffect(() => {
     fetchMovies()
@@ -27,7 +28,7 @@ const HomePage = () => {
       const data = await movieAPI.getAll()
       console.log("data movies "+data)
 
-setMovies(data)
+      setMovies(data)
 
 if (Array.isArray(data) && data.length > 0) {
   setFeaturedMovie(data[0])
@@ -80,7 +81,10 @@ if (Array.isArray(data) && data.length > 0) {
                 <span>{featuredMovie.genre}</span>
               </div>
               <p className="text-gray-300 mb-8 text-lg">
-                {featuredMovie.description?.substring(0, 200)}...
+                {size?featuredMovie.description.substring(0, 200)+" ":featuredMovie.description} 
+                <button onClick={prev=>setSize(!prev) } >
+                   {size?"more...":"less..."}
+                </button>
               </p>
               <div className="flex space-x-4">
                 <Link
@@ -90,7 +94,9 @@ if (Array.isArray(data) && data.length > 0) {
                   <FaPlay className="mr-2" />
                   Book Tickets
                 </Link>
-                <button className="border-2 border-white hover:bg-white hover:text-gray-900 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors">
+                <button
+                 onClick={() => document.getElementById('trailer-modal').showModal()}
+                 className="border-2 border-white hover:bg-white hover:text-gray-900 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors">
                   Watch Trailer
                 </button>
               </div>
@@ -98,6 +104,35 @@ if (Array.isArray(data) && data.length > 0) {
           </div>
         </div>
       )}
+
+      
+
+      <div>
+      <dialog id="trailer-modal" className="modal">
+        <div className="modal-box max-w-4xl bg-gray-900">
+          <form method="dialog">
+            <button className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+          </form>
+          {featuredMovie.trailerUrl && (
+            <div className="aspect-video">
+              <iframe
+                src={featuredMovie.trailerUrl.replace('watch?v=', 'embed/')}
+                title={featuredMovie.title}
+                className="w-full h-full rounded-lg"
+                allowFullScreen
+              />
+            </div>
+          )}
+        </div>
+        <form method="dialog" className="modal-backdrop">
+          <button>close</button>
+        </form>
+      </dialog>
+      </div>
+
+
+
+
 
       {/* Now Showing Section */}
       <div className="container mx-auto px-4 py-12">

@@ -309,7 +309,7 @@ const SeatSelection = ({ showId, onSeatsSelected }) => {
               <span className="text-gray-300 font-bold text-sm">SCREEN</span>
             </div>
           </div>
-          <div className="text-center text-gray-400 text-xs">All eyes this way please</div>
+          <div className="text-center text-gray-400 m-6 text-xs">All eyes this way please</div>
         </div>
       </div>
 

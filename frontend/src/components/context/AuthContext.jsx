@@ -4,7 +4,6 @@ import toast from 'react-hot-toast'
 
 const AuthContext = createContext({})
 
-// Add this hook - it was missing
 export const useAuth = () => {
   const context = useContext(AuthContext)
   if (!context) {
@@ -16,7 +15,6 @@ export const useAuth = () => {
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
-
   const API_URL = 'http://localhost:8080/api'
 
   useEffect(() => {
@@ -32,41 +30,6 @@ export const AuthProvider = ({ children }) => {
     
     setLoading(false)
   }, [])
-
-  // const login = async (email, password) => {
-  //   try {
-  //     const response = await axios.post(`${API_URL}/auth/login`, {
-  //       email,
-  //       password
-  //     });
-  //     // ...
-  //   } catch (error) {
-  //     if (!error.response) {
-  //       // Network / server down error
-  //       toast.error('Backend server is not reachable. Please try again.');
-  //       console.error('Server unreachable:', error.message);
-  //       return {
-  //         success: false,
-  //         message: 'Server not reachable'
-  //       };
-  //     }
-      
-  //     console.error('Login error details:', {
-  //       status: error.response?.status,
-  //       data: error.response?.data,
-  //       headers: error.response?.headers,
-  //       url: `${API_URL}/auth/login`
-  //     });
-      
-  //     const message = error.response?.data?.message 
-  //       || error.response?.data 
-  //       || error.message 
-  //       || 'Login failed';
-      
-  //     toast.error(`Login failed: ${message}`);
-  //     return { success: false, message };
-  //   }
-  // };
 
   const login = async (email, password) => {
     try {

@@ -33,9 +33,11 @@ const ShowTimings = ({ movieId, city, onSelectShow }) => {
   };
 
   const fetchShows = async () => {
+    // console.log("dfhfbdbhjdfvhjbdfhbvdfhb"+selectedDate)
     try {
       setLoading(true);
       const response = await showAPI.getByMovie(movieId, city);
+      console.log(response)
       // Group shows by theater
       const groupedTheaters = {};
       response.forEach(show => {

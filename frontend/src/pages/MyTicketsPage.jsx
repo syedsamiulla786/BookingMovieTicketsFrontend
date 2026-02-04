@@ -33,7 +33,7 @@ const MyTicketsPage = () => {
       const response = await bookingAPI.getUserBookings();
       setBookings(response);
     } catch (error) {
-      console.error('Error fetching bookings:', error);
+      // console.error('Error fetching bookings:', error);
       toast.error('Failed to load bookings');
     } finally {
       setLoading(false);
@@ -56,7 +56,6 @@ const MyTicketsPage = () => {
   };
 
   const handleDownloadTicket = (booking) => {
-    // In a real app, generate and download PDF ticket
     toast.success('Ticket download started');
   };
 

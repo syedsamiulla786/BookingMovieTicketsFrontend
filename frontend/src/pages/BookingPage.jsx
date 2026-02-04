@@ -64,6 +64,8 @@ const BookingPage = () => {
         paymentMethod: 'CARD'
       };
 
+      console.log(bookingRequest)
+
       const response = await bookingAPI.create(bookingRequest);
       
       toast.success('Booking confirmed!');
@@ -110,7 +112,7 @@ const BookingPage = () => {
       <div className="bg-gray-800 py-4">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between">
-            <button
+            <button                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
               onClick={() => navigate(-1)}
               className="flex items-center text-gray-400 hover:text-white transition-colors"
             >
@@ -136,7 +138,7 @@ const BookingPage = () => {
                         {stepItem.title}
                       </div>
                     </div>
-                    {index < steps.length - 1 && (
+                    {index < steps.length -1 && (
                       <div className={`flex-1 h-1 ${step > stepItem.number ? 'bg-red-600' : 'bg-gray-700'}`} />
                     )}
                   </React.Fragment>
@@ -186,7 +188,7 @@ const BookingPage = () => {
             />
           )}
 
-          {step === 3 && bookingDetails && (
+          {step === 3 && bookingDetails && (      
             <PaymentGateway 
               bookingId={bookingDetails.bookingId}
               amount={bookingDetails.totalAmount}

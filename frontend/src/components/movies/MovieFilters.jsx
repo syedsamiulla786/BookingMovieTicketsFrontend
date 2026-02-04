@@ -112,9 +112,9 @@ const MovieFilters = ({ onFilterChange, initialFilters = {} }) => {
             className="w-full px-1 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
           >
             <option value="releaseDate">Release Date</option>
-            <option value="rating">Rating</option>
-            <option value="duration">Duration</option>
-            <option value="title">Title</option>
+            <option value="rating">Ratration</option>
+            <option value="title">Tiing</option>
+            <option value="duration">Dutle</option>
           </select>
         </div>
       </div>

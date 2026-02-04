@@ -42,20 +42,20 @@ const Navbar = () => {
               </Link>
             ))}
             
-            {/* ✅ ADD ADMIN DROPDOWN HERE (Desktop) */}
+            {/* ADMIN DROPDOWN  (Desktop) */}
             {isAdmin() && (
               <div 
                 className="relative"
                 onMouseEnter={() => setShowAdminDropdown(true)}
                 onMouseLeave={() => setShowAdminDropdown(false)}
               >
-                <button className="flex items-center space-x-1 hover:text-red-400 transition-colors">
+                <button className="flex items-center space-x-2 h-4 hover:text-red-400 transition-colors">
                   <span>Admin</span>
                   <FaCaretDown className="text-sm" />
                 </button>
                 
                 {showAdminDropdown && (
-                  <div className="absolute top-full left-0 mt-2 w-48 bg-gray-800 rounded-lg shadow-xl z-50 border border-gray-700">
+                  <div className="absolute top-full left-0 mt-1 w-48 bg-gray-800 rounded-lg shadow-xl z-50 border border-gray-700">
                     <Link 
                       to="/admin/dashboard" 
                       className="block px-4 py-3 hover:bg-gray-700 rounded-t-lg"
@@ -160,7 +160,7 @@ const Navbar = () => {
                 </Link>
               ))}
               
-              {/* ✅ ADD ADMIN LINKS HERE (Mobile) */}
+              {/* ADMIN LINKS (Mobile) */}
               {isAdmin() && (
                 <>
                   <div className="text-gray-400 text-sm font-semibold px-2 py-1">Admin</div>
